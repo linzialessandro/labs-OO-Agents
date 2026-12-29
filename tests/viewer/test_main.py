@@ -139,9 +139,7 @@ def test_api_routes_require_configured_bearer_token(client, monkeypatch):
     assert write_response.status_code == 401
     assert read_response.headers["www-authenticate"] == "Bearer"
 
-    authorized = client.get(
-        "/api/version", headers={"Authorization": "Bearer test-viewer-token"}
-    )
+    authorized = client.get("/api/version", headers={"Authorization": "Bearer test-viewer-token"})
     assert authorized.status_code == 200
 
 
